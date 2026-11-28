@@ -13,8 +13,8 @@ rests on.
 
 ## The deals
 
-- 49 deals across 9 stores (Amazon, Best Buy, Costco, B&H Photo Video,
-  Walmart, Target, Home Depot, eBay, Lenovo) and
+- 58 deals across 10 stores (Amazon, Best Buy, Costco, B&H Photo Video,
+  Walmart, Target, Home Depot, eBay, Lenovo, LG Electronics) and
   17 categories, each with its product, store, link to the product at that
   store, sale price, usual price, computed discount, check date and source.
 - Prices and usual prices were read in the Gagadget "40 Best Black Friday
@@ -27,13 +27,16 @@ rests on.
   cheaper earlier in the year is labelled Strong price, with the cheaper
   sighting named in the evidence; the 16%-off MacBook Air is labelled the
   Routine sale it is.
-- A cross-store **price check** lines up the weekend's most-hunted product —
-  Apple AirPods Pro 3 — at Amazon, Walmart, Costco and the Apple Store, side
-  by side, with the lowest rows marked and the basket differences stated on
-  the rows (Costco's is a bundle with 2 years of AppleCare+; Apple's is a
+- Three cross-store **price checks** line the same product up at every
+  store that sells it: Apple AirPods Pro 3 (Amazon, Walmart, Costco, the
+  Apple Store), Apple AirPods Max 2 (Walmart, Amazon, the Apple Store) and
+  a Milwaukee M18 FUEL miter saw kit (Home Depot vs Ace Hardware) — lowest
+  rows marked, and basket differences stated on the rows (Costco's AirPods
+  are a bundle with 2 years of AppleCare+; Apple's AirPods Pro 3 row is a
   $50 gift card, not a price cut). Those rows rest on CNN Underscored's
-  Apple Black Friday roundup (Nov 26) and The Tech Hacker's AirPods deals
-  roundup (Nov 27), each row naming its report.
+  Apple Black Friday roundup (Nov 26), The Tech Hacker's AirPods deals
+  roundup (Nov 27) and the Slickdeals threads' own price tables, each row
+  naming its report.
 
 ## The site
 

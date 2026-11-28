@@ -658,6 +658,126 @@ export const DEALS = [
       "The Slickdeals thread (Nov 27) flags this as the lowest price ever for the X9 15 Aura, reached with eCoupons EXX915DB and LENOVOBIGHOLIDAY stacked at checkout.",
     blurb: "A 15.3-inch 2.8K OLED ThinkPad with an Intel Ultra 5, at half its list price.",
   },
+  {
+    name: "Lenovo LOQ Essential 15.3-inch Gaming Laptop (Core 7 230H, RTX 3050)",
+    store: "Lenovo",
+    category: "Laptops",
+    price: 666.89,
+    usual: 1477,
+    url: "https://slickdeals.net/click?pno=1376730&prop=diavail-false%7Cdincp-0%7Cdinpd-0%7Cdipgavail-false&lno=1&sdtid=20421759&trd=Lenovo&sdtrk=blackfriday-bigsearchblock&afsrc=1&action_source=Deal+Details+-+Description+Link",
+    source: S,
+    verdict: "strong",
+    evidence:
+      "Frontpage on Slickdeals (Nov 27). The $666.89 shows in the cart; the thread says to use code LENOVOBIGHOLIDAY if the discount does not apply on its own. No published price-history record, so strong, not a record low.",
+    blurb: "A 165Hz WUXGA gaming laptop with an RTX 3050 and 16GB of DDR5, under $670.",
+  },
+  {
+    name: "Baseus 15W Qi2 10,000mAh MagSafe Power Bank",
+    store: "Amazon",
+    category: "Power",
+    price: 19.79,
+    usual: 50,
+    url: "https://slickdeals.net/click?sdtrk=blackfriday-bigsearchblock&attr_track=Occasion%3ABanner%3ABlackfriday%7CFeed%3AID%3A690a80d40c95f15246719618%7CFeed%3ABlock%3A690a83c60d77f723f6b17058&trd=Deal+Image&sdtid=20336469&pno=1376301&prop=diavail-true%7Cdincp-0%7Cdinpd-3%7Cdipgavail-true&pv=ba636f48eb5f11f1bc6ec69679cfa604&au=e21946bda941443eaf781b2b1fbc9d04&action_source=Deal+Details+-+Image+Gallery",
+    source: S,
+    verdict: "strong",
+    evidence:
+      "Frontpage on Slickdeals (Nov 27) at $19.79 against a $50 list. The thread's own top comment corrects the framing: the everyday price is about $30, so the honest discount is roughly a third off — still a good price for a Qi2 bank.",
+    trendBase: 30,
+    trendNote:
+      "Chart drawn from the ~$30 everyday price the thread's comments document, not the $50 list price.",
+    blurb: "Qi2 magnetic snap-on charging at the full 15W, with 22.5W wired PD in reserve.",
+  },
+  {
+    name: "Samsung 27-inch Odyssey OLED G6 (G61SH) Gaming Monitor",
+    store: "Amazon",
+    category: "Monitors",
+    price: 375.23,
+    usual: 600,
+    url: "https://slickdeals.net/click?sdtid=20416410&sdfid=9&sdfib=1&lno=1&trd=Amazon&pv=&au=&sdtrk=blackfriday-bigsearchblock&prop=diavail-true%7Cdincp-1%7Cdinpd-7%7Cdipgavail-true&u3=MhzoEXZ6rvD3isp6EeMka5Y2235eXwRbFa8O3hUgw8-NQ-tsBf-jzxaD5SYXUBrSQfLOU6UhPKwv7IIwfvqkQ8e8-sSZvnh6UY_rbHRcf_fJ4T73OOfxt_f9OF9oQQPkiWARHcNSHhcnQ4k2MjTnRl-9EPyTrHDZ4PU8vi7mv7ha9kt9c7Dybfw&action_source=Deal+Details+-+Description+Link",
+    source: S,
+    verdict: "strong",
+    evidence:
+      "Posted on Slickdeals (Nov 27) at $375.23 against a $600 list, with specs compiled from Amazon's product page in the thread. No published price-history record, so strong, not a record low.",
+    blurb: "A 240Hz QD-OLED panel at 1440p — the cheapest way into OLED gaming this weekend.",
+  },
+  {
+    name: "Insignia Bluetooth Belt-Drive Stereo Turntable (NS-BTST21)",
+    store: "Best Buy",
+    category: "Audio",
+    price: 69.99,
+    usual: 130,
+    url: "https://slickdeals.net/click?sdtid=20425209&sdfid=9&lno=1&trd=b+Best+Buy+b&pv=&au=&sdtrk=blackfriday-bigsearchblock&prop=diavail-true%7Cdincp-0%7Cdinpd-5%7Cdipgavail-true&u3=MldbDdp6K-oZqeBiX64kGZhR748cNONsiWc1n44KfDlTPUA2UNe64A-EIQh9WwJrp_9YL4apRYrLW69mLaOrnNBSl9r7D0yUMGynX1P7mWm-9z908RFu3ZMcGGojSdEVUrZgferxRGfDHSNu2GIHQ0M&action_source=Deal+Details+-+Description+Link",
+    source: S,
+    verdict: "strong",
+    evidence:
+      "Posted on Slickdeals (Nov 28) and confirmed on Best Buy's own product page today: $69.99 against a $129.99 comparable value; the same page notes it was $99.99 before this cut.",
+    blurb: "Vinyl with a Bluetooth out and a built-in preamp — the starter deck, at its holiday price.",
+  },
+  {
+    name: "Bose QuietComfort Wireless Noise-Cancelling Headphones (White Smoke)",
+    store: "eBay",
+    category: "Audio",
+    price: 155.48,
+    usual: 350,
+    url: "https://slickdeals.net/click?pno=1377324&prop=diavail-false%7Cdincp-0%7Cdinpd-0%7Cdipgavail-true&lno=1&sdtid=20428422&trd=vipoutlet%2Bvia%2BeBay&sdtrk=blackfriday-bigsearchblock&afsrc=1&action_source=Deal+Details+-+Description+Link",
+    source: S,
+    verdict: "strong",
+    evidence:
+      "Frontpage on Slickdeals (Nov 28): $169 at vipoutlet via eBay, minus the auto-applied coupon VIPNOVTAKE8 in cart = $155.48. The eBay listing itself shows a $349.99 list price and new condition.",
+    blurb: "Bose's everyday ANC headphones — the pair frequent flyers actually wear — under $160.",
+  },
+  {
+    name: "Milwaukee M18 FUEL 7-1/4-inch Miter Saw Kit with 5.0Ah Battery",
+    store: "Home Depot",
+    category: "Tools",
+    price: 475,
+    usual: 599,
+    url: "https://slickdeals.net/click?sdtid=20426160&sdfid=9&lno=1&trd=https+www+homedepot+c+wbr+om+p+M&pv=&au=&sdtrk=blackfriday-bigsearchblock&prop=diavail-true%7Cdincp-1%7Cdinpd-0%7Cdipgavail-true&u3=M-lbicOh0T7-ptXi2DSe_FKoQ7707usWh5vRPCfph4tvriBD6b2tQZV81Vr7mXIVm0cKbY37Pu1I3F0g3Iqh-wbeGP17s5S04qymgzsI5NqmEOy6QfYA6Xvf95Ni5C3wp2cjanFjwQ4K7MlG5UNxfZV4l1I8cWWxa7B5J9vsmtK6hthu0W9Rwb24BHLrEwgn5XjDcJB52QVmCqo8NgaKGO56QF7hXxHNVdFK2KCk12FTN2pH&action_source=Deal+Details+-+Description+Link",
+    source: S,
+    verdict: "strong",
+    evidence:
+      "Posted on Slickdeals (Nov 28) as a Home Depot daily deal and confirmed on Home Depot's product page at $475.00. The thread's price check lists Ace Hardware at $499 for the same kit — see the price check below.",
+    blurb: "A 28-pound cordless dual-bevel saw rated for 600 cuts per charge, battery in the box.",
+  },
+  {
+    name: "LG 77-inch C6H OLED TV with Free S55TR 5.1 Soundbar",
+    store: "LG Electronics",
+    category: "TVs",
+    price: 1619.99,
+    usual: 2025,
+    url: "https://slickdeals.net/click?sdtrk=blackfriday-bigsearchblock&attr_track=Occasion%3ABanner%3ABlackfriday%7CFeed%3AID%3A690a80d40c95f15246719618%7CFeed%3ABlock%3A690a83c60d77f723f6b17058&trd=Deal+Image&sdtid=20399922&tid=20399922&prop=diavail-true%7Cdincp-0%7Cdinpd-7%7Cdipgavail-true&pv=c5f53e4aeb5f11f18c6c4237444206b8&au=4ce80b638e464ad3b2a4261746d5a66f&action_source=Deal+Details+-+Image+Gallery",
+    source: S,
+    verdict: "strong",
+    evidence:
+      "Posted on Slickdeals (Nov 26): the member price at LG's store with code BLACKFRIDAY10; the poster's own total was $1,620 before tax, and the S55TR soundbar is added free. Member pricing, so the headline needs the free LG account.",
+    blurb: "A 77-inch tandem-panel OLED — near G-series brightness — with a soundbar thrown in.",
+  },
+  {
+    name: "Xenoblade Chronicles: Definitive Edition (Switch, Digital Download)",
+    store: "Amazon",
+    category: "Gaming",
+    price: 39.89,
+    usual: 60,
+    url: "https://slickdeals.net/click?sdtrk=blackfriday-bigsearchblock&attr_track=Occasion%3ABanner%3ABlackfriday%7CFeed%3AID%3A690a80d40c95f15246719618%7CFeed%3ABlock%3A690a83c60d77f723f6b17058&trd=Deal+Image&sdtid=20401263&pno=1375617&prop=diavail-false%7Cdincp-0%7Cdinpd-0%7Cdipgavail-false&pv=d481764aeb5f11f19e1e3e53ad757509&au=0cdb0103ee8243be9599b4eff72d2b9c&action_source=Deal+Details+-+Image+Gallery",
+    source: S,
+    verdict: "strong",
+    evidence:
+      "Frontpage on Slickdeals (Nov 26) at $39.89 for the digital code. A commenter notes Woot's physical copy has gone for about $34 in past sales, so this is a strong price, not the floor.",
+    blurb: "The 100-hour JRPG, remastered — the digital code at $20 under list.",
+  },
+  {
+    name: "Anker 10,000mAh 3-Port Portable Charger with Silicone Cover (Pink)",
+    store: "Amazon",
+    category: "Power",
+    price: 9.99,
+    usual: 18,
+    url: "https://slickdeals.net/click?pno=1377327&prop=diavail-true%7Cdincp-0%7Cdinpd-4%7Cdipgavail-true&lno=1&sdtid=20427879&trd=Amazon&sdtrk=blackfriday-bigsearchblock&sdfib=1&afsrc=1&action_source=Deal+Details+-+Description+Link",
+    source: S,
+    verdict: "strong",
+    evidence:
+      "Frontpage on Slickdeals (Nov 28) at $9.99 against an $18 list. It is the Fire Kids edition in a grippy silicone shell — the thread says so plainly, and so do we.",
+    blurb: "A kid-proofed 10,000mAh bank for Fire Kids tablets, with USB-C in and out.",
+  },
 ];
 
 // Same product, priced at several stores in the same weekend. A single
@@ -689,5 +809,48 @@ export const PRICE_CHECKS = [
     ],
     footnote:
       "Prices as reported Nov 26–28, 2026. Amazon's $149 was reported as a new low for the earbuds (they were $169 in June and $199 through late October), which is why the Costco card in the grid grades its bundle a record low too.",
+  },
+  {
+    product: "Apple AirPods Max 2",
+    intro:
+      "Apple's over-ear flagship — list price $549 — cut by two stores, by two different amounts.",
+    rows: [
+      { store: "Walmart", price: 419, note: "Headphones only", source: "cnn" },
+      {
+        store: "Amazon",
+        price: 449,
+        note: "A 'from' price — it varies by color",
+        source: "cnn",
+      },
+      {
+        store: "Apple Store",
+        price: 549,
+        note: "Full list price — no cut at Apple's own store",
+        source: "techhacker",
+      },
+    ],
+    footnote:
+      "Prices as reported by CNN Underscored's Apple Black Friday roundup (Nov 26, 2026). A $30 spread between two big stores on the same headphones is the whole argument for checking more than one card.",
+  },
+  {
+    product: "Milwaukee M18 FUEL 7-1/4-inch Miter Saw Kit",
+    intro:
+      "The same kit with the same battery, priced by two hardware stores in the same thread.",
+    rows: [
+      {
+        store: "Home Depot",
+        price: 475,
+        note: "Daily deal price, confirmed on Home Depot's own product page",
+        source: "slickdeals",
+      },
+      {
+        store: "Ace Hardware",
+        price: 499,
+        note: "Listed in the same thread's current-prices table",
+        source: "slickdeals",
+      },
+    ],
+    footnote:
+      "Both prices read Nov 28, 2026. A $24 gap on a $475 saw is small — and exactly the kind of gap a single-store card never shows you.",
   },
 ];
