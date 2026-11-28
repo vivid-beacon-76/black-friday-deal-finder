@@ -77,6 +77,11 @@
       </select>
     </label>
     <label class="control">
+      <span>Max price</span>
+      <input id="max-price" type="range" min="25" max="2000" step="25" value="2000">
+      <span id="max-price-note" class="range-note">Any price</span>
+    </label>
+    <label class="control">
       <span>Verdict</span>
       <select id="verdict-filter"></select>
     </label>
@@ -90,6 +95,8 @@
       </select>
     </label>
   </section>
+
+  <div id="shortlist-bar" class="shortlist-bar" hidden></div>
 
   <section id="top-picks" class="top-picks" hidden>
     <h2 class="picks-heading">Hot picks <span>— the ones everyone is buying this weekend</span></h2>

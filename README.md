@@ -37,6 +37,14 @@ rests on.
   Apple Black Friday roundup (Nov 26), The Tech Hacker's AirPods deals
   roundup (Nov 27) and the Slickdeals threads' own price tables, each row
   naming its report.
+- A **shortlist** works the way the big price trackers' watchlists do,
+  minus the account: star any card and a bar totals YOUR picks — what they
+  cost together and what they save against their usual prices. The list
+  lives in the browser and in the URL (`?list=1&star=…`), so a shortlist
+  can be shared by sending the link. Each trend chart also prints the real
+  drop — today's price against the documented June price, which is not
+  always the flattering "usual" price the headline discount is computed
+  from — and a max-price slider joins the filters.
 
 ## The site
 
@@ -49,9 +57,10 @@ from any static host with `app/` at its root:
 - `app/deals-data.js` — the checked deals, the cross-store price check, and
   their sources, as data.
 - `app/deal-finder.js` — search, filters (store, category, discount,
-  verdict), sorting, and rendering, including the hot picks and the price
-  check. Filter state lives in the URL query string, so `?category=TVs`,
-  `?min=50` or `?q=robot` open the finder already filtered.
+  max price, verdict), sorting, and rendering, including the hot picks,
+  the price checks and the shortlist. Filter state lives in the URL query
+  string, so `?category=TVs`, `?min=50` or `?q=robot` open the finder
+  already filtered.
 - `app/format.js` — money, discount and escaping helpers.
 
 ## Running it
@@ -76,7 +85,8 @@ copy and compares the two byte for byte.
 ## Screenshots
 
 `screenshots/` holds unedited renders of this site in a desktop browser and
-at a phone size, including one view with the discount filter applied.
+at a phone size, including a discount-filtered view and a shortlist view
+opened from its share link.
 `shots.json` says which view each file shows.
 
 ## License

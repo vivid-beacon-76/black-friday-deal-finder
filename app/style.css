@@ -360,9 +360,87 @@ main {
 
 .card-top {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
   gap: 8px;
+}
+
+.card-top .chip-store {
+  margin-left: auto;
+}
+
+.star-btn {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.star-btn.on {
+  color: #b45309;
+  border-color: var(--amber);
+  background: #fdf3e0;
+}
+
+.shortlist-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #0d1526;
+  color: #f7f2e7;
+  font-size: 14px;
+}
+
+.shortlist-bar[hidden] {
+  display: none;
+}
+
+.shortlist-bar strong {
+  color: var(--amber);
+}
+
+.bar-btn {
+  background: transparent;
+  border: 1px solid rgba(247, 242, 231, 0.45);
+  border-radius: 999px;
+  color: inherit;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.bar-btn:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.bar-note {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.range-note {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #b45309;
 }
 
 .chip {

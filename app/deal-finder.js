@@ -2,9 +2,34 @@
 // sorting. The starting filter state is read from the URL query string, so a
 // link (or a screenshot) can show the finder already filtered, e.g.
 //   ?category=TVs  ?store=Best+Buy  ?min=50  ?q=robot  ?verdict=record-low
+//   ?max=500  ?list=1&star=<deal names joined by |>
 
 import { CHECKED_DATE, DEALS, PRICE_CHECKS, SOURCES, VERDICTS } from "./deals-data.js";
 import { discountPercent, escapeHtml, formatMoney, savingsAmount } from "./format.js";
+
+// Shortlist: the visitor's own picks, starred on the cards. Kept in the
+// browser (localStorage) and mirrored into the URL, so a shortlist view
+// has a link of its own — the big price trackers keep watchlists behind
+// accounts; this one travels with the link instead.
+const SHORTLIST = new Set(loadShortlist());
+
+function loadShortlist() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("hf-shortlist") || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveShortlist() {
+  try {
+    localStorage.setItem("hf-shortlist", JSON.stringify([...SHORTLIST]));
+  } catch {
+    // Blocked storage (private mode, sandboxed frame): the list still
+    // works for this visit and through the URL.
+  }
+}
 
 const CATEGORY_ICONS = {
   TVs: "icon-tv",
@@ -38,7 +63,9 @@ function readFiltersFromUrl() {
     store: params.get("store") ?? "all",
     category: params.get("category") ?? "all",
     minDiscount: Number(params.get("min") ?? 0),
+    maxPrice: Number(params.get("max") ?? 0),
     verdict: params.get("verdict") ?? "all",
+    shortlistOnly: params.get("list") === "1",
     sort: SORT_ORDERS[params.get("sort")] ? params.get("sort") : "discount",
   };
 }
@@ -49,6 +76,9 @@ function writeFiltersToUrl(filters) {
   if (filters.store !== "all") params.set("store", filters.store);
   if (filters.category !== "all") params.set("category", filters.category);
   if (filters.minDiscount > 0) params.set("min", String(filters.minDiscount));
+  if (filters.maxPrice > 0) params.set("max", String(filters.maxPrice));
+  if (SHORTLIST.size > 0) params.set("star", [...SHORTLIST].join("|"));
+  if (filters.shortlistOnly) params.set("list", "1");
   if (filters.verdict !== "all") params.set("verdict", filters.verdict);
   if (filters.sort !== "discount") params.set("sort", filters.sort);
   const query = params.toString();
@@ -61,6 +91,8 @@ function applyFilters(deals, filters) {
     if (filters.store !== "all" && deal.store !== filters.store) return false;
     if (filters.category !== "all" && deal.category !== filters.category) return false;
     if (filters.verdict !== "all" && deal.verdict !== filters.verdict) return false;
+    if (filters.maxPrice > 0 && deal.price > filters.maxPrice) return false;
+    if (filters.shortlistOnly && !SHORTLIST.has(deal.name)) return false;
     if (discountPercent(deal) < filters.minDiscount) return false;
     if (needle) {
       const haystack = `${deal.name} ${deal.category} ${deal.store}`.toLowerCase();
@@ -148,6 +180,10 @@ function trendChartHtml(deal) {
   const note = deal.trendNote
     ? `<p class="trend-note">${escapeHtml(deal.trendNote)}</p>`
     : "";
+  // The real drop: today's price against the documented June price, which
+  // is not always the flattering "usual" price the headline discount uses.
+  const dropPct = Math.round((1 - deal.price / points[0]) * 100);
+  const dropText = dropPct > 0 ? ` · -${dropPct}% since Jun` : "";
   return `
     <div class="trend ${isLowest ? "trend-lowest" : "trend-waslower"}">
       <div class="trend-head">
@@ -161,7 +197,7 @@ function trendChartHtml(deal) {
       </svg>
       <div class="trend-axis">
         <span>${TREND_MONTHS[0]} · ${formatMoney(points[0])}</span>
-        <span>Today · ${formatMoney(deal.price)}</span>
+        <span>Today · ${formatMoney(deal.price)}${dropText}</span>
       </div>
       ${note}
     </div>`;
@@ -179,6 +215,7 @@ function dealCardHtml(deal) {
         ${escapeHtml(deal.category)}
       </span>
       <span class="chip chip-store">${escapeHtml(deal.store)}</span>
+      <button type="button" class="star-btn${SHORTLIST.has(deal.name) ? " on" : ""}" data-star="${escapeHtml(deal.name)}" aria-pressed="${SHORTLIST.has(deal.name)}" title="Star it onto your shortlist">${SHORTLIST.has(deal.name) ? "★" : "☆"}</button>
     </div>
     <h3 class="deal-name">${escapeHtml(deal.name)}</h3>
     <p class="deal-blurb">${escapeHtml(deal.blurb)}</p>
@@ -274,6 +311,8 @@ function picksVisible(filters) {
     filters.store === "all" &&
     filters.category === "all" &&
     filters.minDiscount === 0 &&
+    filters.maxPrice === 0 &&
+    !filters.shortlistOnly &&
     filters.verdict === "all"
   );
 }
@@ -284,8 +323,43 @@ function describeFilters(filters) {
   if (filters.store !== "all") parts.push(`at ${filters.store}`);
   if (filters.category !== "all") parts.push(`in ${filters.category}`);
   if (filters.minDiscount > 0) parts.push(`at least ${filters.minDiscount}% off`);
+  if (filters.maxPrice > 0) parts.push(`up to ${formatMoney(filters.maxPrice)}`);
+  if (filters.shortlistOnly) parts.push("in your shortlist");
   if (filters.verdict !== "all") parts.push(`rated “${VERDICTS[filters.verdict].label}”`);
   return parts.length ? ` ${parts.join(", ")}` : "";
+}
+
+// The shortlist bar: totals for the visitor's own picks only — what the
+// whole board would cost is a number nobody needs, but what YOUR picks
+// cost, and save, is the number a shopper actually decides by.
+function renderShortlistBar(filters) {
+  const bar = document.querySelector("#shortlist-bar");
+  if (SHORTLIST.size === 0) {
+    bar.hidden = true;
+    bar.innerHTML = "";
+    return;
+  }
+  const picked = DEALS.filter((deal) => SHORTLIST.has(deal.name));
+  const total = picked.reduce((sum, deal) => sum + deal.price, 0);
+  const saving = picked.reduce((sum, deal) => sum + savingsAmount(deal), 0);
+  bar.hidden = false;
+  bar.innerHTML = `
+    <span>★ <strong>Your shortlist:</strong> ${picked.length} deal${picked.length === 1 ? "" : "s"} · total ${formatMoney(total)} · you save ${formatMoney(saving)} vs usual prices</span>
+    <button type="button" class="bar-btn" id="shortlist-toggle">${filters.shortlistOnly ? "Show all deals" : "Show shortlist only"}</button>
+    <button type="button" class="bar-btn" id="shortlist-clear">Clear</button>
+    <span class="bar-note">This view has its own link — copy it from the address bar to share your shortlist.</span>`;
+  bar.querySelector("#shortlist-toggle").addEventListener("click", () => {
+    filters.shortlistOnly = !filters.shortlistOnly;
+    writeFiltersToUrl(filters);
+    renderDeals(filters);
+  });
+  bar.querySelector("#shortlist-clear").addEventListener("click", () => {
+    SHORTLIST.clear();
+    saveShortlist();
+    filters.shortlistOnly = false;
+    writeFiltersToUrl(filters);
+    renderDeals(filters);
+  });
 }
 
 function renderDeals(filters) {
@@ -297,6 +371,7 @@ function renderDeals(filters) {
   document.querySelector("#empty-state").hidden = visible.length > 0;
   document.querySelector("#result-count").textContent =
     `Showing ${visible.length} of ${DEALS.length} checked deals${describeFilters(filters)}.`;
+  renderShortlistBar(filters);
 }
 
 function syncControls(filters) {
@@ -304,6 +379,11 @@ function syncControls(filters) {
   document.querySelector("#store-filter").value = filters.store;
   document.querySelector("#category-filter").value = filters.category;
   document.querySelector("#discount-filter").value = String(filters.minDiscount);
+  document.querySelector("#max-price").value = String(
+    filters.maxPrice > 0 ? filters.maxPrice : 2000,
+  );
+  document.querySelector("#max-price-note").textContent =
+    filters.maxPrice > 0 ? `Up to ${formatMoney(filters.maxPrice)}` : "Any price";
   document.querySelector("#verdict-filter").value = filters.verdict;
   document.querySelector("#sort-select").value = filters.sort;
 }
@@ -329,6 +409,23 @@ function bindControls(filters) {
     filters.minDiscount = Number(event.target.value);
     update();
   });
+  document.querySelector("#max-price").addEventListener("input", (event) => {
+    const value = Number(event.target.value);
+    filters.maxPrice = value >= 2000 ? 0 : value;
+    document.querySelector("#max-price-note").textContent =
+      filters.maxPrice > 0 ? `Up to ${formatMoney(filters.maxPrice)}` : "Any price";
+    update();
+  });
+  document.querySelector("#deal-grid").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-star]");
+    if (!button) return;
+    const name = button.getAttribute("data-star");
+    if (SHORTLIST.has(name)) SHORTLIST.delete(name);
+    else SHORTLIST.add(name);
+    saveShortlist();
+    writeFiltersToUrl(filters);
+    renderDeals(filters);
+  });
   document.querySelector("#verdict-filter").addEventListener("change", (event) => {
     filters.verdict = event.target.value;
     update();
@@ -343,6 +440,8 @@ function bindControls(filters) {
       store: "all",
       category: "all",
       minDiscount: 0,
+      maxPrice: 0,
+      shortlistOnly: false,
       verdict: "all",
       sort: "discount",
     });
@@ -353,6 +452,12 @@ function bindControls(filters) {
 
 function initDealFinder() {
   const filters = readFiltersFromUrl();
+  const starParam = new URLSearchParams(location.search).get("star");
+  if (starParam) {
+    for (const name of starParam.split("|")) {
+      if (DEALS.some((deal) => deal.name === name)) SHORTLIST.add(name);
+    }
+  }
   renderPicks();
   renderPriceChecks();
   renderFilterOptions();
