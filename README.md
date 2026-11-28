@@ -27,20 +27,28 @@ rests on.
   cheaper earlier in the year is labelled Strong price, with the cheaper
   sighting named in the evidence; the 16%-off MacBook Air is labelled the
   Routine sale it is.
+- A cross-store **price check** lines up the weekend's most-hunted product —
+  Apple AirPods Pro 3 — at Amazon, Walmart, Costco and the Apple Store, side
+  by side, with the lowest rows marked and the basket differences stated on
+  the rows (Costco's is a bundle with 2 years of AppleCare+; Apple's is a
+  $50 gift card, not a price cut). Those rows rest on CNN Underscored's
+  Apple Black Friday roundup (Nov 26) and The Tech Hacker's AirPods deals
+  roundup (Nov 27), each row naming its report.
 
 ## The site
 
 Plain static files under `app/` — no build step, no network requests, works
 from any static host with `app/` at its root:
 
-- `app/index.html` — page structure, header stats, filter controls, footer
-  methodology, and the inline SVG icon set.
+- `app/index.html` — page structure, header, category shortcuts, filter
+  controls, footer methodology, and the inline SVG icon set.
 - `app/style.css` — the original "paper receipt" theme, phone layout included.
-- `app/deals-data.js` — the checked deals and their sources, as data.
+- `app/deals-data.js` — the checked deals, the cross-store price check, and
+  their sources, as data.
 - `app/deal-finder.js` — search, filters (store, category, discount,
-  verdict), sorting, and rendering. Filter state lives in the URL query
-  string, so `?category=TVs`, `?min=50` or `?q=robot` open the finder
-  already filtered.
+  verdict), sorting, and rendering, including the hot picks and the price
+  check. Filter state lives in the URL query string, so `?category=TVs`,
+  `?min=50` or `?q=robot` open the finder already filtered.
 - `app/format.js` — money, discount and escaping helpers.
 
 ## Running it

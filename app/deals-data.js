@@ -7,6 +7,10 @@
 //     whose prices were re-checked against Amazon price history on Nov 27.
 //   - "slickdeals": a Slickdeals Black Friday frontpage thread naming the
 //     store, the sale price and the usual price.
+// PRICE_CHECKS at the bottom lines the same product up across stores; its
+// rows rest on two more named reports read the same weekend: CNN
+// Underscored's Apple Black Friday roundup (Nov 26) and The Tech Hacker's
+// AirPods deals roundup (Nov 27).
 // `price` and `usual` are the numbers those sources printed. `verdict` is the
 // finder's own signal, and `evidence` says what it rests on: a record low, a
 // strong price, a routine sale, or a list price that flatters the discount.
@@ -21,6 +25,14 @@ export const SOURCES = {
   slickdeals: {
     label: "Slickdeals frontpage",
     url: "https://slickdeals.net/browse/cyber/?attrsrc=Occasion:Banner:Blackfriday",
+  },
+  cnn: {
+    label: "CNN Underscored Apple Black Friday deals",
+    url: "https://www.cnn.com/cnn-underscored/deals/apple-black-friday-deals-2026-11-26?cid=external-feeds_iluminar_meta",
+  },
+  techhacker: {
+    label: "The Tech Hacker AirPods deals roundup",
+    url: "https://thetechhacker.com/2026/11/27/airpods-black-friday-deals-2026/",
   },
 };
 
@@ -645,5 +657,37 @@ export const DEALS = [
     evidence:
       "The Slickdeals thread (Nov 27) flags this as the lowest price ever for the X9 15 Aura, reached with eCoupons EXX915DB and LENOVOBIGHOLIDAY stacked at checkout.",
     blurb: "A 15.3-inch 2.8K OLED ThinkPad with an Intel Ultra 5, at half its list price.",
+  },
+];
+
+// Same product, priced at several stores in the same weekend. A single
+// deal card can only show one store's number; this block exists because
+// the honest answer to "where is it cheapest?" is a comparison, and
+// because the cheapest headline is not always the same basket: one row
+// below is a bundle with paid coverage included, and one is not a price
+// cut at all. Every row names the report its price was read in.
+export const PRICE_CHECKS = [
+  {
+    product: "Apple AirPods Pro 3",
+    intro:
+      "The earbuds everyone hunts this weekend, lined up store by store. Apple's list price is $249.",
+    rows: [
+      { store: "Amazon", price: 149, note: "Earbuds only", source: "cnn" },
+      { store: "Walmart", price: 149, note: "Earbuds only", source: "cnn" },
+      {
+        store: "Costco",
+        price: 149.99,
+        note: "Bundle: includes 2 years of AppleCare+ — a bigger basket than the bare earbuds above",
+        source: "slickdeals",
+      },
+      {
+        store: "Apple Store",
+        price: 249,
+        note: "No price cut at all — a $50 gift card with purchase (Nov 27–30) instead",
+        source: "techhacker",
+      },
+    ],
+    footnote:
+      "Prices as reported Nov 26–28, 2026. Amazon's $149 was reported as a new low for the earbuds (they were $169 in June and $199 through late October), which is why the Costco card in the grid grades its bundle a record low too.",
   },
 ];

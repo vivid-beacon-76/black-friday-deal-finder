@@ -3,7 +3,7 @@
 // link (or a screenshot) can show the finder already filtered, e.g.
 //   ?category=TVs  ?store=Best+Buy  ?min=50  ?q=robot  ?verdict=record-low
 
-import { CHECKED_DATE, DEALS, SOURCES, VERDICTS } from "./deals-data.js";
+import { CHECKED_DATE, DEALS, PRICE_CHECKS, SOURCES, VERDICTS } from "./deals-data.js";
 import { discountPercent, escapeHtml, formatMoney, savingsAmount } from "./format.js";
 
 const CATEGORY_ICONS = {
@@ -231,6 +231,43 @@ function renderPicks() {
   }).join("");
 }
 
+// Price check: the same product priced at every store that sells it, so
+// "where is it cheapest?" gets a comparison instead of one card's number.
+// The lowest row is marked; rows whose basket differs (a bundle, a gift
+// card instead of a cut) say so in their note rather than hiding it.
+function priceCheckHtml(check) {
+  const lowest = Math.min(...check.rows.map((row) => row.price));
+  const rows = check.rows
+    .map((row) => {
+      const source = SOURCES[row.source];
+      const pill =
+        row.price === lowest ? `<span class="check-pill">Lowest</span>` : "";
+      return `
+      <div class="check-row">
+        <div class="check-main">
+          <span class="check-store">${escapeHtml(row.store)}</span>
+          <span class="check-note">${escapeHtml(row.note)} · per
+            <a href="${source.url}" target="_blank" rel="noopener">${escapeHtml(source.label)}</a>
+          </span>
+        </div>
+        <span class="check-price">${formatMoney(row.price)} ${pill}</span>
+      </div>`;
+    })
+    .join("");
+  return `
+  <article class="check-card">
+    <h3 class="check-product">${escapeHtml(check.product)}</h3>
+    <p class="check-intro">${escapeHtml(check.intro)}</p>
+    <div class="check-rows">${rows}</div>
+    <p class="check-foot">${escapeHtml(check.footnote)}</p>
+  </article>`;
+}
+
+function renderPriceChecks() {
+  document.querySelector("#price-checks").innerHTML =
+    PRICE_CHECKS.map(priceCheckHtml).join("");
+}
+
 function picksVisible(filters) {
   return (
     !filters.query &&
@@ -254,6 +291,7 @@ function describeFilters(filters) {
 function renderDeals(filters) {
   const visible = applyFilters(DEALS, filters).sort(SORT_ORDERS[filters.sort]);
   document.querySelector("#top-picks").hidden = !picksVisible(filters);
+  document.querySelector("#price-check").hidden = !picksVisible(filters);
   const grid = document.querySelector("#deal-grid");
   grid.innerHTML = visible.map(dealCardHtml).join("");
   document.querySelector("#empty-state").hidden = visible.length > 0;
@@ -316,6 +354,7 @@ function bindControls(filters) {
 function initDealFinder() {
   const filters = readFiltersFromUrl();
   renderPicks();
+  renderPriceChecks();
   renderFilterOptions();
   syncControls(filters);
   bindControls(filters);
