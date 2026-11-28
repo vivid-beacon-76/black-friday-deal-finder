@@ -202,6 +202,45 @@ function dealCardHtml(deal) {
   </article>`;
 }
 
+// Hot picks: the products shoppers actually hunt for on Black Friday
+// weekend — Apple's earbuds, the doorbuster TV, the kitchen staple —
+// chosen from the checked deals by name.
+const HOT_PICKS = [
+  { name: "Apple AirPods Pro 3 with 2 Years of AppleCare+", query: "AirPods", tag: "The earbuds everyone waits all year for" },
+  { name: "TCL 55-inch QM8CG Mini-LED TV (55QM8CG)", query: "QM8CG", tag: "The doorbuster: 70% off a flagship Mini-LED" },
+  { name: "Instant Pot 6-Qt 9-in-1 Pressure Cooker Bundle", query: "Instant Pot", tag: "The Black Friday staple, back at its holiday price" },
+];
+
+function renderPicks() {
+  const row = document.querySelector("#picks-row");
+  row.innerHTML = HOT_PICKS.map((pick) => {
+    const deal = DEALS.find((d) => d.name === pick.name);
+    if (!deal) return "";
+    return `
+    <article class="pick-card">
+      <p class="pick-kicker">Hot pick · ${escapeHtml(deal.store)}</p>
+      <h3 class="pick-name">${escapeHtml(deal.name)}</h3>
+      <p class="pick-tag">${escapeHtml(pick.tag)}</p>
+      <p class="price-row">
+        <span class="price-now pick-price">${formatMoney(deal.price)}</span>
+        <span class="price-usual pick-usual">${formatMoney(deal.usual)}</span>
+        <span class="price-off">-${discountPercent(deal)}%</span>
+      </p>
+      <a class="pick-link" href="?q=${encodeURIComponent(pick.query)}">See its 6-month price trend <span aria-hidden="true">→</span></a>
+    </article>`;
+  }).join("");
+}
+
+function picksVisible(filters) {
+  return (
+    !filters.query &&
+    filters.store === "all" &&
+    filters.category === "all" &&
+    filters.minDiscount === 0 &&
+    filters.verdict === "all"
+  );
+}
+
 function describeFilters(filters) {
   const parts = [];
   if (filters.query) parts.push(`matching “${filters.query}”`);
@@ -214,6 +253,7 @@ function describeFilters(filters) {
 
 function renderDeals(filters) {
   const visible = applyFilters(DEALS, filters).sort(SORT_ORDERS[filters.sort]);
+  document.querySelector("#top-picks").hidden = !picksVisible(filters);
   const grid = document.querySelector("#deal-grid");
   grid.innerHTML = visible.map(dealCardHtml).join("");
   document.querySelector("#empty-state").hidden = visible.length > 0;
@@ -275,6 +315,7 @@ function bindControls(filters) {
 
 function initDealFinder() {
   const filters = readFiltersFromUrl();
+  renderPicks();
   renderFilterOptions();
   syncControls(filters);
   bindControls(filters);

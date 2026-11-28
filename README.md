@@ -9,8 +9,9 @@ rests on.
 
 ## The deals
 
-- 42 deals across 4 stores (Amazon, Best Buy, Costco, B&H Photo Video) and
-  15 categories, each with its product, store, link to the product at that
+- 49 deals across 9 stores (Amazon, Best Buy, Costco, B&H Photo Video,
+  Walmart, Target, Home Depot, eBay, Lenovo) and
+  17 categories, each with its product, store, link to the product at that
   store, sale price, usual price, computed discount, check date and source.
 - Prices and usual prices were read in the Gagadget "40 Best Black Friday
   Deals of 2026" roundup (whose prices were re-checked against Amazon price

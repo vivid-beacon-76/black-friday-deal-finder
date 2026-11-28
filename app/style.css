@@ -175,6 +175,80 @@ main {
   color: var(--ink-soft);
 }
 
+/* ---------- hot picks ---------- */
+
+.top-picks {
+  margin-top: 18px;
+}
+
+.picks-heading {
+  margin: 0 2px 10px;
+  font-size: 19px;
+}
+
+.picks-heading span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.picks-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.pick-card {
+  background: var(--brand);
+  color: #f5f2ea;
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pick-kicker {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--amber);
+}
+
+.pick-name {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.pick-tag {
+  margin: 0;
+  font-size: 13.5px;
+  color: #c9ccdd;
+}
+
+.pick-card .price-now {
+  color: #fff;
+}
+
+.pick-card .price-usual {
+  color: #a7abc2;
+}
+
+.pick-link {
+  margin-top: auto;
+  color: var(--amber);
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.pick-link:hover {
+  text-decoration: underline;
+}
+
 /* ---------- deal cards ---------- */
 
 .deal-grid {
@@ -513,6 +587,10 @@ main {
   .logo {
     width: 42px;
     height: 42px;
+  }
+
+  .picks-row {
+    grid-template-columns: 1fr;
   }
 
   .trend-chart {
