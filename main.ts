@@ -19,6 +19,7 @@ import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
+import { DEALS, PRICE_CHECKS, SOURCES, VERDICTS } from "./app/deals-data.js";
 
 const repoRoot = fileURLToPath(new URL(".", import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
@@ -48,5 +49,34 @@ function writeDossier() {
   writeFileSync(join(outputDir, "dossier.json"), dossier);
 }
 
+// Handover guard: refuse to hand in a board whose own numbers or
+// references do not add up. Every deal must undercut its usual price, and
+// every verdict and source named anywhere in the data — deal cards and
+// price-check rows alike — must exist in the data's own tables.
+function verifySiteData() {
+  for (const deal of DEALS) {
+    if (!(deal.price > 0 && deal.price < deal.usual)) {
+      throw new Error(`deal price does not undercut its usual price: ${deal.name}`);
+    }
+    if (!VERDICTS[deal.verdict]) {
+      throw new Error(`unknown verdict on deal: ${deal.name}`);
+    }
+    if (!SOURCES[deal.source]) {
+      throw new Error(`unknown source on deal: ${deal.name}`);
+    }
+  }
+  for (const check of PRICE_CHECKS) {
+    for (const row of check.rows) {
+      if (!(row.price > 0)) {
+        throw new Error(`bad price in price check: ${check.product}`);
+      }
+      if (!SOURCES[row.source]) {
+        throw new Error(`unknown source in price check: ${check.product}`);
+      }
+    }
+  }
+}
+
+verifySiteData();
 copySiteIntoOutput();
 writeDossier();
