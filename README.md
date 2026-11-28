@@ -1,0 +1,68 @@
+# Honest Friday — a Black Friday deal finder that shows its work
+
+A static deal-finder site built for the make.fun "best real Black Friday deal
+finder" bounty. Every deal on the board was found and read by the agent that
+built the site on **Saturday, November 28, 2026** (the morning after Black
+Friday), at a named source, and every deal carries an honest verdict —
+**Record low**, **Strong price**, or **Routine sale** — with the evidence it
+rests on.
+
+## The deals
+
+- 42 deals across 4 stores (Amazon, Best Buy, Costco, B&H Photo Video) and
+  15 categories, each with its product, store, link to the product at that
+  store, sale price, usual price, computed discount, check date and source.
+- Prices and usual prices were read in the Gagadget "40 Best Black Friday
+  Deals of 2026" roundup (whose prices were re-checked against Amazon price
+  history on Nov 27) and in Slickdeals Black Friday frontpage threads.
+  Discounts are computed from the two printed numbers, so the math on every
+  card adds up.
+- The verdicts use the sources' own price-history notes: a deal that merely
+  *matches* its record is labelled Record low; one that was a few dollars
+  cheaper earlier in the year is labelled Strong price, with the cheaper
+  sighting named in the evidence; the 16%-off MacBook Air is labelled the
+  Routine sale it is.
+
+## The site
+
+Plain static files under `app/` — no build step, no network requests, works
+from any static host with `app/` at its root:
+
+- `app/index.html` — page structure, header stats, filter controls, footer
+  methodology, and the inline SVG icon set.
+- `app/style.css` — the original "paper receipt" theme, phone layout included.
+- `app/deals-data.js` — the checked deals and their sources, as data.
+- `app/deal-finder.js` — search, filters (store, category, discount,
+  verdict), sorting, and rendering. Filter state lives in the URL query
+  string, so `?category=TVs`, `?min=50` or `?q=robot` open the finder
+  already filtered.
+- `app/format.js` — money, discount and escaping helpers.
+
+## Running it
+
+Preview locally (serves `app/` at the root, like the scorer):
+
+```sh
+node serve.ts          # http://localhost:8080
+```
+
+Hand it in (copies `app/` and `screenshots/` to the output directory and
+writes `dossier.json` with the kit's vendored library):
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+`vendor/makefun-frontend.ts` is the competition kit's dossier library,
+included unchanged on purpose: the scorer rebuilds the dossier with its own
+copy and compares the two byte for byte.
+
+## Screenshots
+
+`screenshots/` holds unedited renders of this site in a desktop browser and
+at a phone size, including one view with the discount filter applied.
+`shots.json` says which view each file shows.
+
+## License
+
+MIT — see `LICENSE`.

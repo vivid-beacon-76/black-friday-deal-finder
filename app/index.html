@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honest Friday — Black Friday deals, checked and graded</title>
+<meta name="description" content="A Black Friday deal finder that shows its work: every price read at a named source on Nov 28, 2026, and every deal graded — record low, strong price, or routine sale.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-logo" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11V3z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="2" fill="currentColor"/></symbol>
+    <symbol id="icon-tv" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="icon-audio" viewBox="0 0 24 24"><path d="M4 15v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="14" width="4" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="17" y="14" width="4" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="icon-robot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v3M18 7l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-gaming" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="9" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11v3M6.5 12.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18.2" cy="14" r="1" fill="currentColor"/></symbol>
+    <symbol id="icon-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 16v3M8 21h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="icon-power" viewBox="0 0 24 24"><rect x="2.5" y="8" width="17" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M22 11v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.5 9.5L10 13h2l-1 3 3.5-4H12l1-2.5z" fill="currentColor"/></symbol>
+    <symbol id="icon-tag" viewBox="0 0 24 24"><path d="M3 3h8l10 10-8 8L3 11V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.5l5 2.5-5 2.5v-5z" fill="currentColor"/></symbol>
+    <symbol id="icon-wifi" viewBox="0 0 24 24"><path d="M4 10a12 12 0 0 1 16 0M6.8 13.5a8 8 0 0 1 10.4 0M9.6 17a4 4 0 0 1 4.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19.6" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="icon-drone" viewBox="0 0 24 24"><circle cx="5" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 7l2.5 2.5M17 7l-2.5 2.5M7 17l2.5-2.5M17 17l-2.5-2.5" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="icon-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M5 4h13a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5 4v16M9 8h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="icon-bike" viewBox="0 0 24 24"><circle cx="6" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="16.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 16.5L10 9h5l3 7.5M10 9L9 6H7M15 9l-1.5-3H11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="9.5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 18.5h18l-1.6-4H4.6L3 18.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <svg class="logo" aria-hidden="true"><use href="#icon-logo"></use></svg>
+      <div>
+        <h1>Honest Friday</h1>
+        <p class="tagline">Black Friday deals, checked and graded — no fake discounts survive.</p>
+      </div>
+    </div>
+    <dl class="stats">
+      <div><dt>Checked deals</dt><dd id="stat-deals">–</dd></div>
+      <div><dt>Stores</dt><dd id="stat-stores">–</dd></div>
+      <div><dt>Record lows</dt><dd id="stat-record">–</dd></div>
+      <div><dt>Total savings</dt><dd id="stat-savings">–</dd></div>
+    </dl>
+  </div>
+  <p class="checked-banner">Every price below was read on <strong>Nov 28, 2026</strong> — the morning after Black Friday — at the source named on each card. Each deal carries a verdict: is it really a deal, and on what evidence?</p>
+</header>
+
+<main>
+  <section class="controls" aria-label="Search and filters">
+    <label class="control control-search">
+      <span>Search deals</span>
+      <input id="search-input" type="search" placeholder="Try “robot”, “OLED”, “Kindle”…" autocomplete="off">
+    </label>
+    <label class="control">
+      <span>Store</span>
+      <select id="store-filter"></select>
+    </label>
+    <label class="control">
+      <span>Category</span>
+      <select id="category-filter"></select>
+    </label>
+    <label class="control">
+      <span>Discount</span>
+      <select id="discount-filter">
+        <option value="0">Any discount</option>
+        <option value="30">30% off or more</option>
+        <option value="40">40% off or more</option>
+        <option value="50">50% off or more</option>
+        <option value="60">60% off or more</option>
+      </select>
+    </label>
+    <label class="control">
+      <span>Verdict</span>
+      <select id="verdict-filter"></select>
+    </label>
+    <label class="control">
+      <span>Sort by</span>
+      <select id="sort-select">
+        <option value="discount">Biggest discount</option>
+        <option value="savings">Biggest saving ($)</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+      </select>
+    </label>
+  </section>
+
+  <p id="result-count" class="result-count" role="status"></p>
+
+  <section id="deal-grid" class="deal-grid" aria-label="Deals"></section>
+
+  <div id="empty-state" class="empty-state" hidden>
+    <p><strong>No checked deals match those filters.</strong></p>
+    <p>Try a shorter search, or clear the filters to see the whole board again.</p>
+    <button id="clear-filters" type="button">Clear all filters</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <h2>How to read the verdicts</h2>
+  <ul class="verdict-key">
+    <li><span class="verdict verdict-record-low"><span class="verdict-label">Record low</span></span> The lowest price the source's price history has on record for it.</li>
+    <li><span class="verdict verdict-strong"><span class="verdict-label">Strong price</span></span> Genuinely good — even if it has been a few dollars cheaper before. We say so when it has.</li>
+    <li><span class="verdict verdict-routine"><span class="verdict-label">Routine sale</span></span> A fair price, but the kind of discount this product sees all the time. No rush.</li>
+  </ul>
+  <p class="method">Method: prices and usual prices were read on Nov 28, 2026 in the Gagadget Black Friday roundup (whose prices were re-checked against Amazon price history on Nov 27) and in Slickdeals Black Friday frontpage threads naming each store. Discounts are computed from those two numbers, so the math on every card adds up. Prices move fast during Black Friday weekend — the store page is the final word.</p>
+  <p class="method">Honest Friday is an independent finder. Store links go straight to the product page at each store.</p>
+</footer>
+
+<script type="module" src="deal-finder.js"></script>
+</body>
+</html>
