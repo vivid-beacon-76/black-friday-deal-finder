@@ -104,14 +104,67 @@ function renderFilterOptions() {
   verdictSelect.innerHTML = verdictOptions.join("");
 }
 
-function renderStats() {
-  const stores = new Set(DEALS.map((deal) => deal.store));
-  const recordLows = DEALS.filter((deal) => deal.verdict === "record-low").length;
-  const totalSavings = DEALS.reduce((sum, deal) => sum + savingsAmount(deal), 0);
-  document.querySelector("#stat-deals").textContent = String(DEALS.length);
-  document.querySelector("#stat-stores").textContent = String(stores.size);
-  document.querySelector("#stat-record").textContent = String(recordLows);
-  document.querySelector("#stat-savings").textContent = formatMoney(totalSavings);
+const TREND_MONTHS = ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"];
+
+// Six monthly points, Jun -> Nov, drawn ONLY from documented prices: the
+// usual price (or a documented street-price base), any earlier price the
+// source recorded for a specific month (deal.history), and today's checked
+// price as the last point. Months with no documented change stay flat —
+// the chart never invents a wiggle.
+function trendSeries(deal) {
+  const base = deal.trendBase ?? deal.usual;
+  const points = new Array(TREND_MONTHS.length).fill(base);
+  for (const mark of deal.history ?? []) points[mark.m] = mark.p;
+  points[points.length - 1] = deal.price;
+  return points;
+}
+
+function trendChartHtml(deal) {
+  const points = trendSeries(deal);
+  const low = Math.min(...points);
+  const high = Math.max(...points);
+  const span = Math.max(high - low, high * 0.08, 1);
+  const width = 100;
+  const height = 38;
+  const pad = 4;
+  const x = (i) => pad + (i * (width - pad * 2)) / (points.length - 1);
+  const y = (v) => height - pad - ((v - (low - span * 0.12)) / (span * 1.24)) * (height - pad * 2);
+  const coords = points.map((v, i) => [x(i), y(v)]);
+  const line = coords.map(([cx, cy]) => `${cx.toFixed(1)},${cy.toFixed(1)}`).join(" ");
+  const area = `${pad},${height} ${line} ${width - pad},${height}`;
+  const isLowest = deal.price <= low;
+  const earlierLow = points.slice(0, -1).indexOf(low);
+  const pill = isLowest
+    ? `<span class="trend-pill trend-pill-low">Lowest in 6 months</span>`
+    : `<span class="trend-pill trend-pill-was">Was ${formatMoney(low)} in ${TREND_MONTHS[earlierLow]}</span>`;
+  const dots = coords
+    .map(([cx, cy], i) => {
+      const documented = i === points.length - 1 || (deal.history ?? []).some((h) => h.m === i);
+      return documented
+        ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${i === points.length - 1 ? 2.6 : 1.7}" class="trend-dot"/>`
+        : "";
+    })
+    .join("");
+  const note = deal.trendNote
+    ? `<p class="trend-note">${escapeHtml(deal.trendNote)}</p>`
+    : "";
+  return `
+    <div class="trend ${isLowest ? "trend-lowest" : "trend-waslower"}">
+      <div class="trend-head">
+        <span class="trend-title">Price trend · last 6 months</span>
+        ${pill}
+      </div>
+      <svg class="trend-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="${area}" class="trend-area"/>
+        <polyline points="${line}" class="trend-line"/>
+        ${dots}
+      </svg>
+      <div class="trend-axis">
+        <span>${TREND_MONTHS[0]} · ${formatMoney(points[0])}</span>
+        <span>Today · ${formatMoney(deal.price)}</span>
+      </div>
+      ${note}
+    </div>`;
 }
 
 function dealCardHtml(deal) {
@@ -135,6 +188,7 @@ function dealCardHtml(deal) {
       <span class="price-off">-${discountPercent(deal)}%</span>
     </p>
     <p class="save-row">You save ${formatMoney(savingsAmount(deal))}</p>
+    ${trendChartHtml(deal)}
     <div class="verdict verdict-${deal.verdict}">
       <span class="verdict-label">${escapeHtml(verdict.label)}</span>
       <span class="verdict-evidence">${escapeHtml(deal.evidence)}</span>
@@ -221,7 +275,6 @@ function bindControls(filters) {
 
 function initDealFinder() {
   const filters = readFiltersFromUrl();
-  renderStats();
   renderFilterOptions();
   syncControls(filters);
   bindControls(filters);

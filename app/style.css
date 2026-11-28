@@ -74,28 +74,35 @@ body {
   font-size: 15px;
 }
 
-.stats {
+.quick-cats {
+  max-width: 1180px;
+  margin: 6px auto 0;
+  padding: 0 20px;
   display: flex;
-  gap: 26px;
-  margin: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
-.stats div {
-  text-align: center;
-}
-
-.stats dt {
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.quick-label {
+  font-size: 13.5px;
   color: #a7abc2;
+  margin-right: 2px;
 }
 
-.stats dd {
-  margin: 2px 0 0;
-  font-size: 24px;
+.quick-cats a {
+  color: #ffd97a;
+  border: 1.5px solid #3a3e5c;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 14px;
   font-weight: 700;
-  color: var(--amber);
+  text-decoration: none;
+}
+
+.quick-cats a:hover {
+  border-color: var(--amber);
+  background: #1d2038;
 }
 
 .checked-banner {
@@ -267,6 +274,106 @@ main {
   color: var(--green-ink);
 }
 
+/* ---------- price trend chart ---------- */
+
+.trend {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 11px 7px;
+  background: #fffdf8;
+}
+
+.trend-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.trend-title {
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+}
+
+.trend-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.trend-pill-low {
+  background: var(--green-bg);
+  color: var(--green-ink);
+}
+
+.trend-pill-was {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+}
+
+.trend-chart {
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: 5px;
+}
+
+.trend-area {
+  fill: rgba(255, 176, 32, 0.16);
+  stroke: none;
+}
+
+.trend-line {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.trend-lowest .trend-line {
+  stroke: #1c9d57;
+}
+
+.trend-lowest .trend-area {
+  fill: rgba(28, 157, 87, 0.13);
+}
+
+.trend-dot {
+  fill: #fff;
+  stroke: var(--amber);
+  stroke-width: 1.6;
+}
+
+.trend-lowest .trend-dot {
+  stroke: #1c9d57;
+}
+
+.trend-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.trend-axis span:last-child {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.trend-note {
+  margin: 4px 0 1px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
 .verdict {
   border-radius: 10px;
   padding: 8px 10px;
@@ -408,12 +515,12 @@ main {
     height: 42px;
   }
 
-  .stats {
-    gap: 16px;
+  .trend-chart {
+    height: 62px;
   }
 
-  .stats dd {
-    font-size: 20px;
+  .trend-title {
+    font-size: 12.5px;
   }
 
   .deal-grid {

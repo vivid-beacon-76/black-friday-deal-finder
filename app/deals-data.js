@@ -101,6 +101,7 @@ export const DEALS = [
     source: G,
     verdict: "strong",
     evidence: "It was about $5 cheaper in June, per Gagadget — a strong price, not a record.",
+    history: [{ m: 0, p: 40 }],
     blurb: "A glanceable clock display with Alexa for alarms and timers.",
   },
   {
@@ -186,6 +187,8 @@ export const DEALS = [
     verdict: "strong",
     evidence:
       "The lowest price Gagadget has on record — but its usual street price is closer to $1,050 than the $2,000 list, so the honest saving is nearer $150 than $1,100.",
+    trendBase: 1050,
+    trendNote: "Chart starts at its real street price (~$1,050), not the $2,000 list.",
     blurb: "A 65-inch OLED under $1,000: perfect blacks, 120Hz, Dolby Vision.",
   },
   {
