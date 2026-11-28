@@ -120,7 +120,7 @@ main {
 
 .controls {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr;
+  grid-template-columns: 1.5fr 0.98fr 1.14fr 1.1fr 0.98fr 1.14fr;
   gap: 12px;
   background: var(--card);
   border: 1px solid var(--line);
@@ -132,6 +132,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  min-width: 0;
   font-size: 12.5px;
   font-weight: 600;
   text-transform: uppercase;
@@ -386,6 +387,10 @@ main {
 /* ---------- phone layout ---------- */
 
 @media (max-width: 760px) {
+  .brand {
+    flex-basis: 100%;
+  }
+
   .controls {
     grid-template-columns: 1fr 1fr;
   }
